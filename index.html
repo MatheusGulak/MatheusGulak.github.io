@@ -102,7 +102,7 @@
 
   /* ---------- cartões ---------- */
   .card {
-    position: relative; overflow: hidden; border-radius: var(--raio);
+    display: block; position: relative; overflow: hidden; border-radius: var(--raio);
     background: linear-gradient(180deg, #262626, #1E1E1E);
     border: 1px solid var(--linha);
     transition: transform .3s, border-color .3s, box-shadow .3s;
@@ -118,7 +118,7 @@
   .card p { color: var(--creme-2); font-size: .92rem; margin-top: 8px; }
   .tag {
     position: absolute; top: 14px; left: 14px; z-index: 2; padding: 5px 11px; border-radius: 999px;
-    font-size: .74rem; font-weight: 600; backdrop-filter: blur(8px);
+    font-size: .74rem; font-weight: 600; white-space: nowrap; backdrop-filter: blur(8px);
   }
   .tag.aberta { background: var(--amarelo); color: var(--escuro); }
   .tag.lotada { background: rgba(26,26,26,.75); color: var(--creme); border: 1px solid rgba(242,234,216,.3); }
@@ -157,12 +157,12 @@
   footer { text-align: center; padding: 30px 0 40px; font-size: .78rem; color: rgba(242,234,216,.45); }
 
   /* ---------- surgir da fenda ---------- */
-  .surge { opacity: 0; clip-path: inset(0 50% 0 50% round var(--raio)); transform: translateY(30px); transition: clip-path 1s cubic-bezier(.2,.8,.2,1), opacity .6s, transform 1s cubic-bezier(.2,.8,.2,1); }
-  .surge.in { opacity: 1; clip-path: inset(0 0 0 0 round var(--raio)); transform: none; }
+  .surge { opacity: 0; transform: translateY(24px) scaleX(.06); transform-origin: 50% 50%; transition: transform .9s cubic-bezier(.2,.8,.2,1), opacity .5s; }
+  .surge.in { opacity: 1; transform: none; }
   .card.surge.in:hover { transform: translateY(-4px); }
 
   @media (prefers-reduced-motion: reduce) {
-    .surge { opacity: 1; clip-path: none; transform: none; transition: none; }
+    .surge { opacity: 1; transform: none; transition: none; }
     .desce i { animation: none; }
     html { scroll-behavior: auto; }
   }
@@ -215,7 +215,7 @@
           <span><b>R$ 80</b> pelas duas sessões</span>
           <span>Online, no WorldCraft</span>
         </div>
-        <span class="btn btn-1">Garantir minha vaga no MesaQuest →</span>
+        <span class="btn btn-1">Garantir minha vaga →</span>
       </div>
     </a>
   </section>
