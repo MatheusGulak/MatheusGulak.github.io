@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mestre Gulak · Mestrando o Mestre</title>
+<meta name="description" content="Mesas de RPG online com o Mestre Gulak (Daggerheart e Sacramento) e conteúdo pra quem mestra.">
+<meta property="og:title" content="Mestre Gulak · Mestrando o Mestre">
+<meta property="og:description" content="Mesas de RPG online e conteúdo pra quem mestra.">
+<meta property="og:image" content="img/bellaforno.webp">
+<meta name="theme-color" content="#1A1A1A">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amarelo: #F0AC0D;
+    --amarelo-suave: rgba(240,172,13,.14);
+    --marrom: #643C24;
+    --grafite: #2E2E2E;
+    --escuro: #1A1A1A;
+    --abismo: #0F0F0F;
+    --creme: #F2EAD8;
+    --creme-2: rgba(242,234,216,.68);
+    --linha: rgba(242,234,216,.1);
+    --raio: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Poppins, system-ui, sans-serif;
+    background: var(--escuro);
+    color: var(--creme);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* ---------- a rachadura ---------- */
+  #ravina {
+    position: absolute; inset: 0 0 auto 0; width: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  #ravina .halo { fill: var(--amarelo); opacity: .18; }
+  #ravina .fenda { fill: url(#lava); }
+  #ravina .galho { fill: none; stroke: var(--amarelo); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* grão de pôster por cima de tudo */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    background-image: var(--grao); opacity: .14; mix-blend-mode: multiply;
+  }
+
+  main { position: relative; z-index: 1; }
+  .faixa { width: min(100% - 32px, 1040px); margin-inline: auto; }
+
+  /* ---------- topo ---------- */
+  .topo {
+    min-height: 100svh; display: grid; place-content: center; text-align: center;
+    padding: 56px 0 120px; position: relative;
+    background: radial-gradient(60% 45% at 50% 38%, rgba(240,172,13,.10), transparent 70%);
+  }
+  .logo { width: 132px; height: 132px; border-radius: 50%; margin: 0 auto 22px; box-shadow: 0 0 0 1px var(--linha), 0 20px 60px rgba(240,172,13,.18); }
+  .topo h1 { font-weight: 800; font-size: clamp(2.1rem, 7vw, 3.6rem); line-height: 1.05; letter-spacing: -.02em; }
+  .topo h1 span { color: var(--amarelo); }
+  .topo p.lead { max-width: 34ch; margin: 16px auto 0; color: var(--creme-2); font-size: 1.02rem; }
+  .selo {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 22px;
+    padding: 7px 14px; border: 1px solid var(--linha); border-radius: 999px;
+    font-size: .82rem; color: var(--creme-2); background: rgba(255,255,255,.03);
+  }
+  .selo b { color: var(--amarelo); font-weight: 600; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s, background .2s;
+  }
+  .btn-1 { background: var(--amarelo); color: var(--escuro); box-shadow: 0 10px 30px rgba(240,172,13,.25); }
+  .btn-1:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(240,172,13,.35); }
+  .btn-2 { border: 1px solid var(--linha); background: rgba(255,255,255,.04); }
+  .btn-2:hover { background: rgba(255,255,255,.08); }
+  .desce {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%);
+    font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--creme-2);
+    display: grid; justify-items: center; gap: 6px;
+  }
+  .desce i { width: 1px; height: 34px; background: linear-gradient(var(--amarelo), transparent); animation: pinga 1.8s infinite; }
+  @keyframes pinga { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ---------- seções ---------- */
+  section.bloco { padding: 110px 0 40px; }
+  .rotulo {
+    display: block; width: max-content; margin: 0 auto 10px; padding: 4px 12px; border-radius: 999px;
+    background: var(--escuro); border: 1px solid rgba(240,172,13,.35);
+    font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--amarelo);
+  }
+  h2 { text-align: center; font-weight: 800; font-size: clamp(1.6rem, 5vw, 2.4rem); line-height: 1.1; letter-spacing: -.01em; }
+  h2 + p.sub { text-align: center; color: var(--creme-2); max-width: 44ch; margin: 10px auto 0; }
+  .titulo-fundo { background: var(--escuro); width: max-content; max-width: 100%; margin: 0 auto; padding: 4px 18px 10px; border-radius: 14px; }
+
+  /* ---------- cartões ---------- */
+  .card {
+    position: relative; overflow: hidden; border-radius: var(--raio);
+    background: linear-gradient(180deg, #262626, #1E1E1E);
+    border: 1px solid var(--linha);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: rgba(240,172,13,.4); box-shadow: 0 20px 50px rgba(0,0,0,.45), 0 0 40px rgba(240,172,13,.08); }
+  .card .capa { position: relative; aspect-ratio: 16/7; overflow: hidden; }
+  .card .capa img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .card:hover .capa img { transform: scale(1.04); }
+  .card .capa::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, #262626); }
+  .card .corpo { padding: 18px 20px 20px; }
+  .card h3 { font-weight: 600; font-size: 1.12rem; line-height: 1.25; }
+  .card .sistema { font-size: .8rem; color: var(--amarelo); letter-spacing: .04em; margin-bottom: 4px; }
+  .card p { color: var(--creme-2); font-size: .92rem; margin-top: 8px; }
+  .tag {
+    position: absolute; top: 14px; left: 14px; z-index: 2; padding: 5px 11px; border-radius: 999px;
+    font-size: .74rem; font-weight: 600; backdrop-filter: blur(8px);
+  }
+  .tag.aberta { background: var(--amarelo); color: var(--escuro); }
+  .tag.lotada { background: rgba(26,26,26,.75); color: var(--creme); border: 1px solid rgba(242,234,216,.3); }
+
+  .destaque { margin-top: 36px; }
+  .destaque .capa { aspect-ratio: 16/7; }
+  .destaque .corpo { padding: 22px 24px 26px; }
+  .destaque h3 { font-size: clamp(1.25rem, 3.6vw, 1.6rem); font-weight: 800; }
+  .destaque .frase { font-size: 1.02rem; color: var(--creme); margin-top: 10px; }
+  .info { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .info span { font-size: .82rem; padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--linha); }
+  .info span b { color: var(--amarelo); font-weight: 600; }
+  .destaque .btn { margin-top: 20px; }
+
+  .grade { display: grid; gap: 18px; margin-top: 36px; }
+  @media (min-width: 760px) { .grade.tres { grid-template-columns: repeat(3, 1fr); } .grade.dois { grid-template-columns: repeat(2, 1fr); } }
+  .aviso-vaga { text-align: center; margin: 26px auto 0; max-width: 520px; padding: 20px; border-radius: var(--raio); background: var(--escuro); border: 1px solid var(--linha); }
+  .fim > * { position: relative; }
+  .fim { background: var(--escuro); border-radius: 28px; border: 1px solid var(--linha); margin-top: 110px; padding: 48px 20px; max-width: 640px; }
+  .aviso-vaga p { color: var(--creme-2); font-size: .92rem; margin-bottom: 12px; }
+
+  /* links de conteúdo */
+  .canal { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
+  .canal .ico { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--amarelo-suave); color: var(--amarelo); }
+  .canal .ico svg { width: 24px; height: 24px; }
+  .canal h3 { font-size: 1rem; }
+  .canal p { margin-top: 2px; font-size: .86rem; }
+  .canal .seta { margin-left: auto; color: var(--amarelo); font-size: 1.2rem; transition: transform .2s; }
+  .canal:hover .seta { transform: translateX(4px); }
+  @media (min-width: 760px) { .grade.dois .canal:last-child { grid-column: 1 / -1; max-width: calc(50% - 9px); justify-self: center; width: 100%; } }
+
+  /* fundo da ravina */
+  .fim { text-align: center; padding: 120px 0 60px; }
+  .fim .gulak { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 16px; border: 2px solid var(--amarelo); }
+  .fim p { color: var(--creme-2); max-width: 40ch; margin: 10px auto 0; }
+  footer { text-align: center; padding: 30px 0 40px; font-size: .78rem; color: rgba(242,234,216,.45); }
+
+  /* ---------- surgir da fenda ---------- */
+  .surge { opacity: 0; clip-path: inset(0 50% 0 50% round var(--raio)); transform: translateY(30px); transition: clip-path 1s cubic-bezier(.2,.8,.2,1), opacity .6s, transform 1s cubic-bezier(.2,.8,.2,1); }
+  .surge.in { opacity: 1; clip-path: inset(0 0 0 0 round var(--raio)); transform: none; }
+  .card.surge.in:hover { transform: translateY(-4px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .surge { opacity: 1; clip-path: none; transform: none; transition: none; }
+    .desce i { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg id="ravina" aria-hidden="true">
+  <defs>
+    <linearGradient id="lava" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C98A06"/>
+      <stop offset=".35" stop-color="#F0AC0D"/>
+      <stop offset="1" stop-color="#F0AC0D"/>
+    </linearGradient>
+  </defs>
+  <path class="halo" d=""/>
+  <path class="fenda" d=""/>
+  <g class="galhos"></g>
+</svg>
+
+<main>
+  <header class="topo faixa">
+    <img class="logo" src="img/logo.webp" alt="Logo do Mestrando o Mestre" width="132" height="132">
+    <h1>Mestre <span>Gulak</span></h1>
+    <p class="lead">Mestro RPG online há 6 anos. Aqui você acha mesa pra jogar comigo e o que eu aprendi mestrando.</p>
+    <div class="selo"><b>10,0</b> no MesaQuest · 22 avaliações · TOP GM</div>
+    <div class="botoes">
+      <a class="btn btn-1" href="#mesas">Quero jogar</a>
+      <a class="btn btn-2" href="#conteudo">Quero mestrar melhor</a>
+    </div>
+    <div class="desce">role<i></i></div>
+  </header>
+
+  <section class="bloco faixa" id="mesas">
+    <div class="titulo-fundo surge">
+      <span class="rotulo">Mesa aberta</span>
+      <h2>Tem vaga agora</h2>
+    </div>
+
+    <a class="card destaque surge" href="https://mesaquest.com.br/mesas/o-festival-do-caldeirao-carmesim-daggerheart-comedia-em-2-4ccx4bbz" target="_blank" rel="noopener">
+      <span class="tag aberta">5 vagas abertas</span>
+      <div class="capa"><img src="img/bellaforno.webp" alt="Capa de O Festival do Caldeirão Carmesim" loading="lazy"></div>
+      <div class="corpo">
+        <div class="sistema">Daggerheart · comédia · aventura em 2 sessões</div>
+        <h3>O Festival do Caldeirão Carmesim</h3>
+        <p class="frase">Vocês não são aventureiros. São a brigada de um restaurante falido, descendo a masmorra viva de um vulcão atrás do ingrediente perfeito.</p>
+        <div class="info">
+          <span>Sextas <b>11/12 e 18/12</b></span>
+          <span>19h às 23h</span>
+          <span><b>R$ 80</b> pelas duas sessões</span>
+          <span>Online, no WorldCraft</span>
+        </div>
+        <span class="btn btn-1">Garantir minha vaga no MesaQuest →</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="bloco faixa">
+    <div class="titulo-fundo surge">
+      <span class="rotulo">Campanhas</span>
+      <h2>As mesas que já rolam</h2>
+      <p class="sub">Todas lotadas por enquanto. Sessões quinzenais, à noite, online.</p>
+    </div>
+
+    <div class="grade tres">
+      <a class="card surge" href="https://mesaquest.com.br/mesas/sombras-de-belo-horizonte-sacramento-rpg-grb2kaak" target="_blank" rel="noopener">
+        <span class="tag lotada">Lotada</span>
+        <div class="capa"><img src="img/sombras.webp" alt="Capa de Sombras de Belo Horizonte" loading="lazy"></div>
+        <div class="corpo">
+          <div class="sistema">Sacramento RPG · faroeste</div>
+          <h3>Sombras de Belo Horizonte</h3>
+          <p>Belo Horizonte é a joia do Oeste Selvagem.</p>
+        </div>
+      </a>
+      <a class="card surge" href="https://mesaquest.com.br/mesas/depois-do-festim-daggerheart-festim-das-feras-wr8nq1zg" target="_blank" rel="noopener">
+        <span class="tag lotada">Lotada</span>
+        <div class="capa"><img src="img/festim.webp" alt="Capa de Depois do Festim" loading="lazy"></div>
+        <div class="corpo">
+          <div class="sistema">Daggerheart · aconchegante</div>
+          <h3>Depois do Festim</h3>
+          <p>Em Olmeiros, todo mundo conhece o Festival do Ensopado.</p>
+        </div>
+      </a>
+      <a class="card surge" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
+        <span class="tag lotada">2 mesas · lotadas</span>
+        <div class="capa"><img src="img/halcyon.webp" alt="Capa de A Luz de Halcyon" loading="lazy"></div>
+        <div class="corpo">
+          <div class="sistema">Daggerheart · terror</div>
+          <h3>A Luz de Halcyon</h3>
+          <p>Há cem anos, os deuses desapareceram.</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="aviso-vaga surge">
+      <p>Quer entrar quando abrir vaga ou mesa nova? Me segue no MesaQuest que você fica sabendo.</p>
+      <a class="btn btn-2" href="https://mesaquest.com.br/usuario/Zb8VnZuUvGzmmwrBHziv05JHKRjVt2jZ" target="_blank" rel="noopener">Meu perfil no MesaQuest →</a>
+    </div>
+  </section>
+
+  <section class="bloco faixa" id="conteudo">
+    <div class="titulo-fundo surge">
+      <span class="rotulo">Pra quem mestra</span>
+      <h2>O que eu aprendi na mesa</h2>
+      <p class="sub">Dica, história de mesa e tutorial. É o que funciona pra mim, e você pega o que servir pra sua.</p>
+    </div>
+
+    <div class="grade dois">
+      <a class="card canal surge" href="https://www.youtube.com/@MestrandoOMestre" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1-5.8 3.1z"/></svg></span>
+        <div><h3>YouTube</h3><p>Vídeos e a série WorldCraft para Mestres</p></div>
+        <span class="seta">→</span>
+      </a>
+      <a class="card canal surge" href="https://www.instagram.com/mestrandoomestre" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+        <div><h3>Instagram</h3><p>Dica pra quem mestra e meme pra quem joga</p></div>
+        <span class="seta">→</span>
+      </a>
+      <a class="card canal surge" href="https://www.twitch.tv/mestrandoomestre" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.3 2 3 5.4v13.8h4.6V22h2.6l2.8-2.8h3.7L22 14V2H4.3zm15.8 11.1-2.9 2.9h-4.6l-2.5 2.5V16H6.2V3.8h13.9v9.3zM15.6 7h1.8v5.4h-1.8V7zm-4.8 0h1.8v5.4h-1.8V7z"/></svg></span>
+        <div><h3>Twitch</h3><p>As mesas ao vivo</p></div>
+        <span class="seta">→</span>
+      </a>
+      <a class="card canal surge" href="https://discord.gg/TU2BmNgpUT" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.8-3.6-13.7zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg></span>
+        <div><h3>Discord</h3><p>O servidor do Mestrando o Mestre</p></div>
+        <span class="seta">→</span>
+      </a>
+      <a class="card canal surge" href="mailto:mestrandoomestre@gmail.com">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span>
+        <div><h3>Contato</h3><p>mestrandoomestre@gmail.com</p></div>
+        <span class="seta">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="fim faixa surge">
+    <img class="gulak" src="img/gulak.webp" alt="Foto do Gulak" width="88" height="88" loading="lazy">
+    <h2>Chegou no fundo da ravina</h2>
+    <p>Se ficou alguma dúvida sobre as mesas, me chama no MesaQuest ou no email. Nos vemos na mesa.</p>
+    <div class="botoes"><a class="btn btn-1" href="#mesas">Voltar pras mesas ↑</a></div>
+  </section>
+
+  <footer>Mestrando o Mestre · Mestre Gulak</footer>
+</main>
+
+<script>
+(() => {
+  const svg = document.getElementById('ravina');
+  const halo = svg.querySelector('.halo');
+  const fenda = svg.querySelector('.fenda');
+  const galhos = svg.querySelector('.galhos');
+  const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let linha = [], ramos = [], H = 0, W = 0, inicio = 0;
+
+  // grão de pôster (gerado uma vez, 160x160)
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 160;
+    const g = c.getContext('2d'), im = g.createImageData(160, 160);
+    for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 255; }
+    g.putImageData(im, 0, 0);
+    document.body.style.setProperty('--grao', `url(${c.toDataURL()})`);
+  } catch (e) {}
+
+  // aleatório com semente: a ravina é sempre a mesma
+  let s = 7;
+  const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+
+  function montar() {
+    s = 7;
+    W = document.documentElement.clientWidth;
+    H = document.documentElement.scrollHeight;
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.style.height = H + 'px';
+    const cx = W / 2; inicio = document.querySelector('.topo').offsetHeight - 40;
+    const passo = 14, larguraMax = Math.min(W * 0.92, 980);
+    linha = []; let x = cx;
+    for (let y = inicio; y <= H + passo; y += passo) {
+      const t = (y - inicio) / (H - inicio);
+      x += (rnd() - 0.5) * 10; x += (cx - x) * 0.08;
+      const meia = (2 + Math.pow(t, 1.15) * larguraMax) / 2;
+      // borda rasgada: cada lado com seu próprio tremor
+      linha.push({ y, x, e: meia * (1 + (rnd() - 0.5) * 0.1) + (rnd() - 0.5) * 5, d: meia * (1 + (rnd() - 0.5) * 0.1) + (rnd() - 0.5) * 5 });
+    }
+    // rachaduras finas saindo das bordas
+    galhos.innerHTML = ''; ramos = [];
+    linha.forEach((p, i) => {
+      if (i < 6 || rnd() > 0.07) return;
+      const lado = rnd() > 0.5 ? 1 : -1;
+      let bx = p.x + lado * (lado > 0 ? p.d : p.e), by = p.y, d = `M${bx.toFixed(1)},${by}`;
+      const n = 3 + Math.floor(rnd() * 5);
+      for (let k = 0; k < n; k++) { bx += lado * (6 + rnd() * 20); by += (rnd() - 0.3) * 16; d += ` L${bx.toFixed(1)},${by.toFixed(1)}`; }
+      const el = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      el.setAttribute('d', d); el.setAttribute('class', 'galho');
+      galhos.appendChild(el);
+      const L = el.getTotalLength();
+      el.style.strokeDasharray = L; el.style.strokeDashoffset = L;
+      ramos.push({ el, y: p.y, L });
+    });
+    desenhar();
+  }
+
+  function caminho(pts, extra) {
+    if (pts.length < 2) return '';
+    const esq = pts.map(p => `${(p.x - p.e - extra).toFixed(1)},${p.y}`);
+    const dir = pts.map(p => `${(p.x + p.d + extra).toFixed(1)},${p.y}`).reverse();
+    return `M${esq.join(' L')} L${dir.join(' L')}Z`;
+  }
+
+  function desenhar() {
+    const frente = reduz ? H + 50 : window.scrollY + window.innerHeight * 0.9;
+    const pts = [];
+    for (const p of linha) {
+      if (p.y > frente) break;
+      // a ponta que está rachando agora afina até virar uma linha
+      const ponta = Math.min(1, (frente - p.y) / 160);
+      pts.push({ y: p.y, x: p.x, e: p.e * ponta, d: p.d * ponta });
+    }
+    fenda.setAttribute('d', caminho(pts, 0));
+    halo.setAttribute('d', caminho(pts, 7));
+    for (const r of ramos) {
+      const a = Math.max(0, Math.min(1, (frente - r.y) / 220));
+      r.el.style.strokeDashoffset = r.L * (1 - a); r.el.style.opacity = a > 0 ? 1 : 0;
+    }
+  }
+
+  // as seções surgem da fenda (checagem própria: elemento recortado em largura zero engana o IntersectionObserver)
+  let faltam = [...document.querySelectorAll('.surge')];
+  function surgir() {
+    const limite = window.innerHeight * 0.9;
+    faltam = faltam.filter(el => {
+      if (el.getBoundingClientRect().top < limite) { el.classList.add('in'); return false; }
+      return true;
+    });
+  }
+
+  let pendente = false;
+  addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(() => { desenhar(); surgir(); pendente = false; }); } }, { passive: true });
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(montar, 150); });
+  addEventListener('load', montar);
+  montar(); surgir();
+})();
+</script>
+</body>
+</html>
