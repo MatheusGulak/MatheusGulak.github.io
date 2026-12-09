@@ -23,8 +23,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet pillow
-      - run: python scripts/mesaquest.py
+      - name: MesaQuest (nota, avaliações, vagas)
+        run: python scripts/mesaquest.py
+      # cada leitura é independente: se uma falhar, a outra ainda roda e o que deu certo sobe
+      - name: YouTube (último vídeo longo)
+        if: always()
+        run: python scripts/youtube.py
       - name: Enviar se mudou
+        if: always()
         run: |
           git add dados img/avaliacoes
           if git diff --cached --quiet; then echo "sem mudança"; exit 0; fi
