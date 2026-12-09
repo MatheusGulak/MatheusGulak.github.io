@@ -1,0 +1,119 @@
+{
+ "nota": 10,
+ "total": 25,
+ "forcas": [
+  "Narrativa Envolvente",
+  "Acolhimento e Prestatividade",
+  "Boa Preparação",
+  "Roleplay Envolvente"
+ ],
+ "mesas": {
+  "a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908": {
+   "nome": "A Luz de Halcyon - Daggerheart: Era de Umbra",
+   "tipo": "CAMPAIGN",
+   "lugares": 5,
+   "inscritos": 4,
+   "espera": 0,
+   "vagas": 1
+  },
+  "o-festival-do-caldeirao-carmesim-daggerheart-comedia-em-2-4ccx4bbz": {
+   "nome": "O Festival do Caldeirão Carmesim - Daggerheart (comédia em 2 sessões)",
+   "tipo": "ADVENTURE",
+   "lugares": 5,
+   "inscritos": 0,
+   "espera": 0,
+   "vagas": 5
+  },
+  "sombras-de-belo-horizonte-sacramento-rpg-grb2kaak": {
+   "nome": "Sombras de Belo Horizonte - Sacramento RPG",
+   "tipo": "CAMPAIGN",
+   "lugares": 5,
+   "inscritos": 5,
+   "espera": 0,
+   "vagas": 0
+  },
+  "depois-do-festim-daggerheart-festim-das-feras-wr8nq1zg": {
+   "nome": "Depois do Festim - Daggerheart: Festim das Feras ",
+   "tipo": "CAMPAIGN",
+   "lugares": 3,
+   "inscritos": 3,
+   "espera": 0,
+   "vagas": 0
+  },
+  "a-luz-de-halcyon-daggerheart-era-de-umbra-2-4yjzk7c4": {
+   "nome": "A Luz de Halcyon - Daggerheart: Era de Umbra #2",
+   "tipo": "CAMPAIGN",
+   "lugares": 5,
+   "inscritos": 5,
+   "espera": 0,
+   "vagas": 0
+  }
+ },
+ "avaliacoes": [
+  {
+   "texto": "Primeira vez jogando Sacramento, e posso dizer: incrível. A dinâmica, a narração, o improviso, a forma como ele desenvolve a história junto com o background do personagem... ele manda bem demais! Certamente irei participar de mais mesas com ele.",
+   "nome": "Lucas Costa",
+   "foto": "img/avaliacoes/lucas-costa-jqfyprch.webp",
+   "mesa": "Sombras de Belo Horizonte",
+   "data": "2026-10-28"
+  },
+  {
+   "texto": "Desde a sessão 0 a mesa ja entrosou bastante, a história segue intrigante e os desafios são muito fodas, recomendo muito a campanha, estou jogando e jogaria dnv!",
+   "nome": "Gabriel Morgado",
+   "foto": "img/avaliacoes/gabriel-morgado-oliveira-1szeohpt.webp",
+   "mesa": "A Luz de Halcyon",
+   "data": "2026-10-19"
+  },
+  {
+   "texto": "Bizarro como tudo que os jogadores pensam para seus personagem e faz sentido para a história, o mestre faz questão de colocar na campanha, observando bastante o que os jogadores querem, recomendo muito!",
+   "nome": "Gabriel Morgado",
+   "foto": "img/avaliacoes/gabriel-morgado-oliveira-1szeohpt.webp",
+   "mesa": "Depois do Festim",
+   "data": "2026-10-19"
+  },
+  {
+   "texto": "Mestre Gulak é muito gente fina e talentoso. A maneira que ele ajuda nas fichas, a atenção que ele dá aos jogadores iniciantes e a história é excelente. Ele inspira jogadores experientes buscando colaboração com todos na mesa e faz a gente se envolver cada vez mais. Além do…",
+   "nome": "Isis Oliveira",
+   "foto": "img/avaliacoes/isis-oliveira-rxpsafcy.webp",
+   "mesa": "A Luz de Halcyon",
+   "data": "2026-09-29"
+  },
+  {
+   "texto": "O mestre é balaaa! touxe divertimento, balanceamento e combate perigoso pra narrativa ! Jogarei mais centenas de vezes com SR. Gulak",
+   "nome": "Filipe CoNdE",
+   "foto": "img/avaliacoes/filipe-conde-h1xf4aes.webp",
+   "mesa": "Dinheiro nos Trilhos · one-shot",
+   "data": "2026-09-27"
+  },
+  {
+   "texto": "Que sessão incrivel! Diversão, desafios e risadas do inicio ao fim. Mestre muito gente boa, narra super bem e abraça as loucuras que nos jogadores inventamos kkk",
+   "nome": "Mateus",
+   "foto": "img/avaliacoes/mateus-invwweqs.webp",
+   "mesa": "Dinheiro nos Trilhos · one-shot",
+   "data": "2026-09-27"
+  },
+  {
+   "texto": "A one-shot 'Sangue, Trem e Vingança!' foi a sessão mais divertida do ano! Fiquei monotemática de tão épico que foi esse faroeste à mineira. O mestre Gulak superou minhas expectativas: ele não tem medo de fichas divertidas e embarca nas nossas estripulias. Sacramento RPG é um…",
+   "nome": "Cristina Silva",
+   "foto": "img/avaliacoes/cristina-silva-eik7rjzd.webp",
+   "mesa": "Sangue, Trem e Vingança! · one-shot",
+   "data": "2026-09-11"
+  },
+  {
+   "texto": "Mestre incrível! Narração fantástica e abraçou as ideias do grupo com maestria.",
+   "nome": "Lonlas",
+   "foto": "img/avaliacoes/lonlas-wrqifx3o.webp",
+   "mesa": "Os que restaram · one-shot",
+   "data": "2026-09-06"
+  },
+  {
+   "texto": "Muito bom jogar com o gulak a leveza dele a narração deixar os jogadores confortáveis e me envolver na história a única parte triste é sempre que acaba pq tem que esperar para jogar dnv",
+   "nome": "Jean Pedro",
+   "foto": "img/avaliacoes/jean-pedro-dias-neckel-mboxvyt1.webp",
+   "mesa": "A Luz de Halcyon",
+   "data": "2026-08-23"
+  }
+ ],
+ "atualizado_em": "2026-12-09T18:11:59+00:00",
+ "verificado_em": "2026-12-09T18:11:59+00:00"
+}

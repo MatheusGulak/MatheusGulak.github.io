@@ -1,0 +1,34 @@
+name: Dados do MesaQuest
+
+# Lê o perfil do Gulak no MesaQuest e atualiza dados/mesaquest.json (nota, avaliações, vagas).
+# Horário de Brasília: 7h, 12h, 17h e 22h. Dá pra rodar na mão em Actions > Dados do MesaQuest > Run workflow.
+on:
+  schedule:
+    - cron: "23 1,10,15,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mesaquest
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet pillow
+      - run: python scripts/mesaquest.py
+      - name: Enviar se mudou
+        run: |
+          git add dados img/avaliacoes
+          if git diff --cached --quiet; then echo "sem mudança"; exit 0; fi
+          git config user.name "robô do MesaQuest"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados do MesaQuest atualizados"
+          git push

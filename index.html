@@ -29,6 +29,7 @@
     --raio: 18px;
   }
   * { box-sizing: border-box; margin: 0; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; }
   body {
     font-family: Poppins, system-ui, sans-serif;
@@ -196,6 +197,8 @@
   .fala figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
   .fala figcaption img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--escuro), 0 0 0 3px rgba(240,172,13,.6); flex: none; }
   .fala cite { display: block; font-style: normal; font-weight: 600; font-size: .9rem; line-height: 1.2; }
+  .fala .inicial { width: 36px; height: 36px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--amarelo-suave); color: var(--amarelo); font-weight: 600; box-shadow: 0 0 0 2px var(--escuro), 0 0 0 3px rgba(240,172,13,.6); }
+  .sem-vaga { margin-top: 26px; }
   .fala figcaption span { display: block; font-size: .76rem; color: var(--amarelo); letter-spacing: .02em; line-height: 1.3; margin-top: 2px; }
 
   /* links de conteúdo */
@@ -246,7 +249,7 @@
     <img class="logo" src="img/logo.webp" alt="Logo do Mestrando o Mestre" width="132" height="132">
     <h1>Mestre <span>Gulak</span></h1>
     <p class="lead">Mestro RPG online há 6 anos. Aqui você acha mesa pra jogar comigo e o que eu aprendi mestrando.</p>
-    <div class="selo"><b>10,0</b> no MesaQuest · 25 avaliações · TOP GM</div>
+    <div class="selo"><b data-mq="nota">10,0</b> no MesaQuest · <span data-mq="total">25</span> avaliações · TOP GM</div>
     <div class="botoes">
       <a class="btn btn-1" href="#mesas">Quero jogar</a>
       <a class="btn btn-2" href="#conteudo">Quero mestrar melhor</a>
@@ -256,12 +259,17 @@
 
   <section class="bloco faixa" id="mesas">
     <div class="titulo-fundo surge">
-      <span class="rotulo">Mesa aberta</span>
-      <h2>Tem vaga agora</h2>
+      <span class="rotulo" data-mq-titulo="rotulo">Mesa aberta</span>
+      <h2 data-mq-titulo="h2">Tem vaga agora</h2>
     </div>
 
-    <a class="card destaque surge" data-goatcounter-click="vaga-bellaforno" href="https://mesaquest.com.br/mesas/o-festival-do-caldeirao-carmesim-daggerheart-comedia-em-2-4ccx4bbz" target="_blank" rel="noopener">
-      <span class="tag aberta">5 vagas abertas</span>
+    <div class="aviso-vaga sem-vaga" hidden>
+      <p>Todas as mesas estão cheias agora. Quando abrir vaga ou mesa nova, aparece aqui, e quem me segue no MesaQuest fica sabendo primeiro.</p>
+      <a class="btn btn-1" data-goatcounter-click="perfil-mesaquest-lotado" href="https://mesaquest.com.br/usuario/mestre-gulak-mestrando-o-mestre-krjvt2jz" target="_blank" rel="noopener">Me seguir no MesaQuest →</a>
+    </div>
+
+    <a class="card destaque surge" data-mq-vaga="o-festival-do-caldeirao-carmesim-daggerheart-comedia-em-2-4ccx4bbz" data-goatcounter-click="vaga-bellaforno" href="https://mesaquest.com.br/mesas/o-festival-do-caldeirao-carmesim-daggerheart-comedia-em-2-4ccx4bbz" target="_blank" rel="noopener">
+      <span class="tag aberta" data-mq-tag="aberta">5 vagas abertas</span>
       <div class="capa"><img src="img/bellaforno.webp" alt="Capa de O Festival do Caldeirão Carmesim" fetchpriority="high"></div>
       <div class="corpo">
         <div class="sistema">Daggerheart · comédia · aventura em 2 sessões</div>
@@ -277,8 +285,8 @@
       </div>
     </a>
 
-    <a class="card vaga-campanha surge" data-goatcounter-click="vaga-halcyon-m1" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
-      <span class="tag aberta">Abriu 1 vaga</span>
+    <a class="card vaga-campanha surge" data-mq-vaga="a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" data-goatcounter-click="vaga-halcyon-m1" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
+      <span class="tag aberta" data-mq-tag="abriu">Abriu 1 vaga</span>
       <div class="capa"><img src="img/halcyon.webp" alt="Capa de A Luz de Halcyon" loading="lazy"></div>
       <div class="corpo">
         <div class="sistema">Daggerheart · terror · campanha em andamento</div>
@@ -299,11 +307,11 @@
     <div class="titulo-fundo surge">
       <span class="rotulo">Campanhas</span>
       <h2>As mesas que já rolam</h2>
-      <p class="sub">Sessões quinzenais, à noite, online. Só a Halcyon tem vaga agora.</p>
+      <p class="sub">Sessões quinzenais, à noite, online.</p>
     </div>
 
     <div class="grade tres">
-      <a class="card surge" data-goatcounter-click="mesa-sombras" href="https://mesaquest.com.br/mesas/sombras-de-belo-horizonte-sacramento-rpg-grb2kaak" target="_blank" rel="noopener">
+      <a class="card surge" data-mq-mesa="sombras-de-belo-horizonte-sacramento-rpg-grb2kaak" data-goatcounter-click="mesa-sombras" href="https://mesaquest.com.br/mesas/sombras-de-belo-horizonte-sacramento-rpg-grb2kaak" target="_blank" rel="noopener">
         <span class="tag lotada">Lotada</span>
         <div class="capa"><img src="img/sombras.webp" alt="Capa de Sombras de Belo Horizonte" loading="lazy"></div>
         <div class="corpo">
@@ -312,7 +320,7 @@
           <p>Belo Horizonte é a joia do Oeste Selvagem.</p>
         </div>
       </a>
-      <a class="card surge" data-goatcounter-click="mesa-festim" href="https://mesaquest.com.br/mesas/depois-do-festim-daggerheart-festim-das-feras-wr8nq1zg" target="_blank" rel="noopener">
+      <a class="card surge" data-mq-mesa="depois-do-festim-daggerheart-festim-das-feras-wr8nq1zg" data-goatcounter-click="mesa-festim" href="https://mesaquest.com.br/mesas/depois-do-festim-daggerheart-festim-das-feras-wr8nq1zg" target="_blank" rel="noopener">
         <span class="tag lotada">Lotada</span>
         <div class="capa"><img src="img/festim.webp" alt="Capa de Depois do Festim" loading="lazy"></div>
         <div class="corpo">
@@ -321,7 +329,7 @@
           <p>Em Olmeiros, todo mundo conhece o Festival do Ensopado.</p>
         </div>
       </a>
-      <a class="card surge" data-goatcounter-click="mesa-halcyon" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
+      <a class="card surge" data-mq-mesa="a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908,a-luz-de-halcyon-daggerheart-era-de-umbra-2-4yjzk7c4" data-mq-rotulos="Mesa 1,Mesa 2" data-goatcounter-click="mesa-halcyon" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
         <span class="tag aberta">Mesa 1 · 1 vaga</span>
         <div class="capa"><img src="img/halcyon.webp" alt="Capa de A Luz de Halcyon" loading="lazy"></div>
         <div class="corpo">
@@ -337,8 +345,8 @@
         <span class="rotulo">Avaliações no MesaQuest</span>
         <h2>Quem já jogou, conta</h2>
         <div class="nota">
-          <b>10,0</b>
-          <span><span class="estrelas" aria-hidden="true">★★★★★</span>25 avaliações<br>TOP GM</span>
+          <b data-mq="nota">10,0</b>
+          <span><span class="estrelas" aria-hidden="true">★★★★★</span><span data-mq="total">25</span> avaliações<br>TOP GM</span>
         </div>
         <ul class="forcas" aria-label="O que os jogadores mais marcam">
           <li>Narrativa envolvente</li>
@@ -535,12 +543,13 @@
 
   // mural de avaliações: colunas que sobem sem parar (mais devagar com o mouse em cima)
   const mural = document.querySelector('[data-mural]');
-  const falas = mural ? [...mural.querySelectorAll('.fala')] : [];
-  let trilhos = [], colunasAtuais = 0;
-  function montarMural() {
-    if (!mural || reduz) return;
+  let falas = mural ? [...mural.querySelectorAll('.fala')] : [];
+  let trilhos = [], colunasAtuais = 0, rodando = false;
+  function montarMural(forcar) {
+    if (!mural) return;
+    if (reduz) { if (forcar) { mural.innerHTML = ''; falas.forEach(f => mural.appendChild(f)); } return; }
     const n = innerWidth >= 900 ? 2 : 1;
-    if (n === colunasAtuais) return;
+    if (n === colunasAtuais && !forcar) return;
     colunasAtuais = n;
     mural.innerHTML = ''; mural.classList.add('vivo'); trilhos = [];
     for (let c = 0; c < n; c++) {
@@ -567,8 +576,69 @@
     }
     requestAnimationFrame(rodarMural);
   }
-  montarMural(); if (trilhos.length) requestAnimationFrame(rodarMural);
-  addEventListener('resize', montarMural);
+  montarMural(); if (trilhos.length) { rodando = true; requestAnimationFrame(rodarMural); }
+  addEventListener('resize', () => montarMural());
+
+  // dados do MesaQuest (o robô do GitHub atualiza dados/mesaquest.json algumas vezes por dia).
+  // Sem o arquivo, fica valendo o que está escrito na página.
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  function novaFala(a) {
+    const f = document.createElement('figure'); f.className = 'fala';
+    const q = document.createElement('blockquote'); q.textContent = a.texto; f.appendChild(q);
+    const cap = document.createElement('figcaption');
+    const ini = document.createElement('span'); ini.className = 'inicial'; ini.textContent = (a.nome || '?').charAt(0);
+    if (a.foto) {
+      const img = document.createElement('img'); img.src = a.foto; img.alt = ''; img.loading = 'lazy';
+      img.onerror = () => img.replaceWith(ini.cloneNode(true));
+      cap.appendChild(img);
+    } else cap.appendChild(ini);
+    const quem = document.createElement('div');
+    const cite = document.createElement('cite'); cite.textContent = a.nome;
+    const mesa = document.createElement('span'); mesa.textContent = a.mesa || '';
+    quem.append(cite, mesa); cap.appendChild(quem); f.appendChild(cap);
+    return f;
+  }
+  function aplicar(d) {
+    if (typeof d.nota === 'number') document.querySelectorAll('[data-mq="nota"]').forEach(el => el.textContent = d.nota.toFixed(1).replace('.', ','));
+    if (typeof d.total === 'number') document.querySelectorAll('[data-mq="total"]').forEach(el => el.textContent = d.total);
+
+    if (mural && Array.isArray(d.avaliacoes) && d.avaliacoes.length >= 3) {
+      falas = d.avaliacoes.map(novaFala);
+      montarMural(true);
+      if (trilhos.length && !rodando) { rodando = true; requestAnimationFrame(rodarMural); }
+    }
+
+    const mesas = d.mesas || {};
+    // etiqueta de cada campanha: lotada ou quantas vagas
+    document.querySelectorAll('[data-mq-mesa]').forEach(card => {
+      const slugs = card.dataset.mqMesa.split(','), rotulos = (card.dataset.mqRotulos || '').split(',');
+      if (!slugs.some(s => mesas[s])) return;
+      const abertas = slugs.map((s, i) => ({ v: mesas[s] ? mesas[s].vagas : 0, r: rotulos[i] })).filter(x => x.v > 0);
+      const tag = card.querySelector('.tag');
+      tag.classList.toggle('aberta', abertas.length > 0); tag.classList.toggle('lotada', !abertas.length);
+      if (!abertas.length) tag.textContent = slugs.length > 1 ? `${slugs.length} mesas · lotadas` : 'Lotada';
+      else tag.textContent = abertas.map(x => (slugs.length > 1 ? `${x.r} · ` : '') + plural(x.v, 'vaga', 'vagas')).join(' · ');
+    });
+    // cards de vaga: aparecem com vaga, somem quando lota ou a mesa sai do ar
+    let algumaVaga = false;
+    document.querySelectorAll('[data-mq-vaga]').forEach(card => {
+      const m = mesas[card.dataset.mqVaga], v = m ? m.vagas : 0;
+      card.hidden = v <= 0;
+      if (v <= 0) return;
+      algumaVaga = true;
+      const tag = card.querySelector('[data-mq-tag]');
+      if (tag) tag.textContent = tag.dataset.mqTag === 'abriu' ? `Abriu ${plural(v, 'vaga', 'vagas')}` : `${plural(v, 'vaga aberta', 'vagas abertas')}`;
+    });
+    document.querySelector('.sem-vaga').hidden = algumaVaga;
+    document.querySelector('[data-mq-titulo="rotulo"]').textContent = algumaVaga ? 'Mesa aberta' : 'Mesas';
+    document.querySelector('[data-mq-titulo="h2"]').textContent = algumaVaga ? 'Tem vaga agora' : 'Tudo lotado por enquanto';
+
+    montar(); surgir();
+  }
+  fetch('dados/mesaquest.json', { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(aplicar)
+    .catch(() => {});
 
   let pendente = false;
   addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(() => { desenhar(); surgir(); pendente = false; }); } }, { passive: true });
