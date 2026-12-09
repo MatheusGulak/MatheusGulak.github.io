@@ -142,6 +142,62 @@
   .fim { background: var(--escuro); border-radius: 28px; border: 1px solid var(--linha); margin-top: 110px; padding: 48px 20px; max-width: 640px; }
   .aviso-vaga p { color: var(--creme-2); font-size: .92rem; margin-bottom: 12px; }
 
+  /* vaga numa campanha que já roda */
+  .vaga-campanha { margin-top: 18px; display: grid; }
+  .vaga-campanha .capa { aspect-ratio: 16/7; }
+  .vaga-campanha .corpo { padding: 20px 22px 24px; }
+  .vaga-campanha h3 { font-size: clamp(1.15rem, 3.2vw, 1.4rem); font-weight: 800; }
+  .vaga-campanha .btn { margin-top: 18px; }
+  @media (min-width: 760px) {
+    .vaga-campanha { grid-template-columns: 42% 1fr; }
+    .vaga-campanha .capa { aspect-ratio: auto; height: 100%; }
+    .vaga-campanha .capa::after { background: linear-gradient(90deg, transparent 55%, #232323); }
+  }
+
+  /* ---------- quem já jogou ---------- */
+  .prova {
+    margin-top: 26px; display: grid; gap: 28px; align-items: center;
+    background: var(--escuro); border: 1px solid var(--linha); border-radius: 28px; padding: 28px 20px;
+  }
+  @media (min-width: 900px) { .prova { grid-template-columns: 340px 1fr; padding: 36px 36px 36px 40px; gap: 40px; } }
+  .prova-texto { text-align: center; }
+  @media (min-width: 900px) { .prova-texto { text-align: left; } .prova-texto .rotulo { margin-left: 0; } .prova-texto h2 { text-align: left; } }
+  .nota { display: flex; align-items: baseline; gap: 12px; justify-content: center; margin-top: 18px; }
+  @media (min-width: 900px) { .nota { justify-content: flex-start; } }
+  .nota b { font-size: 3.4rem; font-weight: 800; line-height: 1; color: var(--amarelo); letter-spacing: -.03em; }
+  .nota span { font-size: .86rem; color: var(--creme-2); line-height: 1.35; }
+  .nota .estrelas { color: var(--amarelo); letter-spacing: 2px; font-size: .95rem; display: block; }
+  .forcas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; justify-content: center; }
+  @media (min-width: 900px) { .forcas { justify-content: flex-start; } }
+  .forcas li { list-style: none; font-size: .76rem; padding: 5px 10px; border-radius: 999px; background: var(--amarelo-suave); color: var(--amarelo); }
+  .forcas { padding: 0; }
+  .prova-texto p.segue { color: var(--creme-2); font-size: .92rem; margin: 22px 0 12px; }
+
+  .mural { display: grid; gap: 16px; }
+  .mural.vivo {
+    display: flex; gap: 16px; height: 560px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+  }
+  @media (max-width: 899px) { .mural.vivo { height: 480px; } }
+  .trilho { flex: 1; min-width: 0; }
+  .trilho-dentro { display: grid; gap: 16px; will-change: transform; }
+  .fala {
+    border-radius: var(--raio); padding: 22px 22px 20px;
+    background: linear-gradient(180deg, #262626, #1E1E1E); border: 1px solid var(--linha);
+    transition: border-color .3s;
+  }
+  .fala:hover { border-color: rgba(240,172,13,.4); }
+  .fala blockquote { position: relative; font-size: .93rem; line-height: 1.6; color: var(--creme); padding-top: 22px; }
+  .fala blockquote::before {
+    content: "\201C"; position: absolute; top: -8px; left: -2px;
+    font-size: 3rem; line-height: 1; font-weight: 800; color: var(--amarelo);
+  }
+  .fala figcaption { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .fala figcaption img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--escuro), 0 0 0 3px rgba(240,172,13,.6); flex: none; }
+  .fala cite { display: block; font-style: normal; font-weight: 600; font-size: .9rem; line-height: 1.2; }
+  .fala figcaption span { display: block; font-size: .76rem; color: var(--amarelo); letter-spacing: .02em; line-height: 1.3; margin-top: 2px; }
+
   /* links de conteúdo */
   .canal { display: flex; align-items: center; gap: 16px; padding: 18px 20px; }
   .canal .ico { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--amarelo-suave); color: var(--amarelo); }
@@ -190,7 +246,7 @@
     <img class="logo" src="img/logo.webp" alt="Logo do Mestrando o Mestre" width="132" height="132">
     <h1>Mestre <span>Gulak</span></h1>
     <p class="lead">Mestro RPG online há 6 anos. Aqui você acha mesa pra jogar comigo e o que eu aprendi mestrando.</p>
-    <div class="selo"><b>10,0</b> no MesaQuest · 22 avaliações · TOP GM</div>
+    <div class="selo"><b>10,0</b> no MesaQuest · 25 avaliações · TOP GM</div>
     <div class="botoes">
       <a class="btn btn-1" href="#mesas">Quero jogar</a>
       <a class="btn btn-2" href="#conteudo">Quero mestrar melhor</a>
@@ -220,13 +276,30 @@
         <span class="btn btn-1">Garantir minha vaga →</span>
       </div>
     </a>
+
+    <a class="card vaga-campanha surge" data-goatcounter-click="vaga-halcyon-m1" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
+      <span class="tag aberta">Abriu 1 vaga</span>
+      <div class="capa"><img src="img/halcyon.webp" alt="Capa de A Luz de Halcyon" loading="lazy"></div>
+      <div class="corpo">
+        <div class="sistema">Daggerheart · terror · campanha em andamento</div>
+        <h3>A Luz de Halcyon, mesa 1</h3>
+        <p class="frase">Há cem anos os deuses sumiram e a Umbra engoliu o mundo. A campanha já está rolando, e o seu personagem entra costurado na história.</p>
+        <div class="info">
+          <span><b>Sábados</b>, 18h</span>
+          <span>A cada 15 dias</span>
+          <span>Online, no WorldCraft</span>
+          <span>+18</span>
+        </div>
+        <span class="btn btn-1">Quero essa vaga →</span>
+      </div>
+    </a>
   </section>
 
   <section class="bloco faixa">
     <div class="titulo-fundo surge">
       <span class="rotulo">Campanhas</span>
       <h2>As mesas que já rolam</h2>
-      <p class="sub">Todas lotadas por enquanto. Sessões quinzenais, à noite, online.</p>
+      <p class="sub">Sessões quinzenais, à noite, online. Só a Halcyon tem vaga agora.</p>
     </div>
 
     <div class="grade tres">
@@ -249,7 +322,7 @@
         </div>
       </a>
       <a class="card surge" data-goatcounter-click="mesa-halcyon" href="https://mesaquest.com.br/mesas/a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908" target="_blank" rel="noopener">
-        <span class="tag lotada">2 mesas · lotadas</span>
+        <span class="tag aberta">Mesa 1 · 1 vaga</span>
         <div class="capa"><img src="img/halcyon.webp" alt="Capa de A Luz de Halcyon" loading="lazy"></div>
         <div class="corpo">
           <div class="sistema">Daggerheart · terror</div>
@@ -259,9 +332,62 @@
       </a>
     </div>
 
-    <div class="aviso-vaga surge">
-      <p>Quer entrar quando abrir vaga ou mesa nova? Me segue no MesaQuest que você fica sabendo.</p>
-      <a class="btn btn-2" data-goatcounter-click="perfil-mesaquest" href="https://mesaquest.com.br/usuario/Zb8VnZuUvGzmmwrBHziv05JHKRjVt2jZ" target="_blank" rel="noopener">Meu perfil no MesaQuest →</a>
+    <div class="prova surge">
+      <div class="prova-texto">
+        <span class="rotulo">Avaliações no MesaQuest</span>
+        <h2>Quem já jogou, conta</h2>
+        <div class="nota">
+          <b>10,0</b>
+          <span><span class="estrelas" aria-hidden="true">★★★★★</span>25 avaliações<br>TOP GM</span>
+        </div>
+        <ul class="forcas" aria-label="O que os jogadores mais marcam">
+          <li>Narrativa envolvente</li>
+          <li>Acolhimento</li>
+          <li>Boa preparação</li>
+          <li>Roleplay envolvente</li>
+        </ul>
+        <p class="segue">Quer entrar quando abrir vaga ou mesa nova? Me segue no MesaQuest que você fica sabendo.</p>
+        <a class="btn btn-2" data-goatcounter-click="perfil-mesaquest" href="https://mesaquest.com.br/usuario/mestre-gulak-mestrando-o-mestre-krjvt2jz" target="_blank" rel="noopener">Meu perfil no MesaQuest →</a>
+      </div>
+
+      <div class="mural" data-mural>
+        <figure class="fala">
+          <blockquote>Primeira vez jogando Sacramento, e posso dizer: incrível. A dinâmica, a narração, o improviso, a forma como ele desenvolve a história junto com o background do personagem… ele manda bem demais!</blockquote>
+          <figcaption><img src="img/avaliacoes/lucas.webp" alt="" loading="lazy"><div><cite>Lucas Costa</cite><span>Sombras de Belo Horizonte</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>Mestre Gulak é muito gente fina e talentoso. A maneira que ele ajuda nas fichas, a atenção que ele dá aos jogadores iniciantes… E os combates são criativos e genuinamente desafiadores.</blockquote>
+          <figcaption><img src="img/avaliacoes/isis.webp" alt="" loading="lazy"><div><cite>Isis Oliveira</cite><span>A Luz de Halcyon</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>Bizarro como tudo que os jogadores pensam pros seus personagens faz sentido pra história. O mestre faz questão de colocar na campanha, observando bastante o que os jogadores querem.</blockquote>
+          <figcaption><img src="img/avaliacoes/gabriel.webp" alt="" loading="lazy"><div><cite>Gabriel Morgado</cite><span>Depois do Festim</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>A sessão mais divertida do ano! Fiquei monotemática de tão épico que foi esse faroeste à mineira. O mestre Gulak não tem medo de fichas divertidas e embarca nas nossas estripulias.</blockquote>
+          <figcaption><img src="img/avaliacoes/cristina.webp" alt="" loading="lazy"><div><cite>Cristina Silva</cite><span>Sangue, Trem e Vingança! · one-shot</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>Muito bom jogar com o Gulak. A leveza na narração deixa os jogadores confortáveis e me envolve na história. A única parte triste é quando acaba, porque tem que esperar pra jogar de novo.</blockquote>
+          <figcaption><img src="img/avaliacoes/jean.webp" alt="" loading="lazy"><div><cite>Jean Pedro</cite><span>A Luz de Halcyon</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>Que sessão incrível! Diversão, desafios e risadas do início ao fim. Mestre muito gente boa, narra super bem e abraça as loucuras que nós jogadores inventamos kkk</blockquote>
+          <figcaption><img src="img/avaliacoes/mateus.webp" alt="" loading="lazy"><div><cite>Mateus</cite><span>Dinheiro nos Trilhos · one-shot</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>Desde a sessão 0 a mesa já entrosou bastante, a história segue intrigante e os desafios são muito fodas. Recomendo muito a campanha!</blockquote>
+          <figcaption><img src="img/avaliacoes/gabriel.webp" alt="" loading="lazy"><div><cite>Gabriel Morgado</cite><span>A Luz de Halcyon</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>Mestre incrível! Narração fantástica e abraçou as ideias do grupo com maestria.</blockquote>
+          <figcaption><img src="img/avaliacoes/lonlas.webp" alt="" loading="lazy"><div><cite>Lonlas</cite><span>Os que restaram · one-shot</span></div></figcaption>
+        </figure>
+        <figure class="fala">
+          <blockquote>O mestre é balaaa! Trouxe divertimento, balanceamento e combate perigoso pra narrativa! Jogarei mais centenas de vezes com o Sr. Gulak.</blockquote>
+          <figcaption><img src="img/avaliacoes/filipe.webp" alt="" loading="lazy"><div><cite>Filipe Conde</cite><span>Dinheiro nos Trilhos · one-shot</span></div></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -406,6 +532,43 @@
       return true;
     });
   }
+
+  // mural de avaliações: colunas que sobem sem parar (mais devagar com o mouse em cima)
+  const mural = document.querySelector('[data-mural]');
+  const falas = mural ? [...mural.querySelectorAll('.fala')] : [];
+  let trilhos = [], colunasAtuais = 0;
+  function montarMural() {
+    if (!mural || reduz) return;
+    const n = innerWidth >= 900 ? 2 : 1;
+    if (n === colunasAtuais) return;
+    colunasAtuais = n;
+    mural.innerHTML = ''; mural.classList.add('vivo'); trilhos = [];
+    for (let c = 0; c < n; c++) {
+      const trilho = document.createElement('div'); trilho.className = 'trilho';
+      const dentro = document.createElement('div'); dentro.className = 'trilho-dentro';
+      const minhas = falas.filter((_, i) => i % n === c);
+      // duas cópias: quando a primeira sai por cima, a segunda está no lugar dela
+      [...minhas, ...minhas].forEach((f, i) => { const el = f.cloneNode(true); if (i >= minhas.length) el.setAttribute('aria-hidden', 'true'); dentro.appendChild(el); });
+      trilho.appendChild(dentro); mural.appendChild(trilho);
+      const t = { dentro, y: c ? -120 : 0, vel: c ? 22 : 30, lento: false };
+      trilho.addEventListener('mouseenter', () => t.lento = true);
+      trilho.addEventListener('mouseleave', () => t.lento = false);
+      trilhos.push(t);
+    }
+  }
+  let antes = performance.now();
+  function rodarMural(agora) {
+    const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora;
+    for (const t of trilhos) {
+      const metade = (t.dentro.scrollHeight + 16) / 2;
+      t.y -= t.vel * (t.lento ? 0.4 : 1) * dt;
+      if (-t.y >= metade) t.y += metade;
+      t.dentro.style.transform = `translateY(${t.y.toFixed(1)}px)`;
+    }
+    requestAnimationFrame(rodarMural);
+  }
+  montarMural(); if (trilhos.length) requestAnimationFrame(rodarMural);
+  addEventListener('resize', montarMural);
 
   let pendente = false;
   addEventListener('scroll', () => { if (!pendente) { pendente = true; requestAnimationFrame(() => { desenhar(); surgir(); pendente = false; }); } }, { passive: true });
