@@ -188,9 +188,19 @@ def main():
           ", ".join(f"{v['nome']}: {v['vagas']} vaga(s)" for v in mesas.values()))
 
 
+# o MesaQuest às vezes fica fora do ar ou lento por uns minutos: antes de desistir (e o GitHub
+# mandar email de falha), tenta de novo depois de 1 e de 3 minutos
+ESPERAS = [60, 180]
+
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as e:
-        print(f"ERRO: {e}")
-        sys.exit(1)
+    import time
+    for tentativa in range(len(ESPERAS) + 1):
+        try:
+            main()
+            break
+        except Exception as e:
+            print(f"ERRO (tentativa {tentativa + 1}): {e}")
+            if tentativa == len(ESPERAS):
+                sys.exit(1)
+            print(f"tentando de novo em {ESPERAS[tentativa]} s")
+            time.sleep(ESPERAS[tentativa])
