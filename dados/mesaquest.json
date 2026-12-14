@@ -1,11 +1,11 @@
 {
  "nota": 10,
- "total": 25,
+ "total": 26,
  "forcas": [
   "Narrativa Envolvente",
+  "Roleplay Envolvente",
   "Acolhimento e Prestatividade",
-  "Boa Preparação",
-  "Roleplay Envolvente"
+  "Boa Preparação"
  ],
  "mesas": {
   "a-luz-de-halcyon-daggerheart-era-de-umbra-8defd908": {
@@ -15,14 +15,6 @@
    "inscritos": 4,
    "espera": 0,
    "vagas": 1
-  },
-  "o-festival-do-caldeirao-carmesim-daggerheart-comedia-em-2-4ccx4bbz": {
-   "nome": "O Festival do Caldeirão Carmesim - Daggerheart (comédia em 2 sessões)",
-   "tipo": "ADVENTURE",
-   "lugares": 5,
-   "inscritos": 0,
-   "espera": 0,
-   "vagas": 5
   },
   "sombras-de-belo-horizonte-sacramento-rpg-grb2kaak": {
    "nome": "Sombras de Belo Horizonte - Sacramento RPG",
@@ -114,6 +106,6 @@
    "data": "2026-08-23"
   }
  ],
- "atualizado_em": "2026-12-09T18:11:59+00:00",
- "verificado_em": "2026-12-09T18:11:59+00:00"
+ "atualizado_em": "2026-12-14T02:02:11+00:00",
+ "verificado_em": "2026-12-14T02:02:11+00:00"
 }
